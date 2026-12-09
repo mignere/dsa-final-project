@@ -1,5 +1,13 @@
 # CLI Virtual File Explorer
 
+Ega's and Faadhel's DSA Final Project Repository.
+
+| Anggota | NIM |
+| --- | --- |
+| Mukgot Ega Sahputra | 1519625002 |
+| Faadhel Mubaarak | 1519625012 |
+
+
 File explorer in-memory untuk tugas akhir Struktur Data & Algoritma.
 Program tidak membaca atau mengubah disk asli. Semua isi file system hidup
 di memori dan hilang saat program keluar.
