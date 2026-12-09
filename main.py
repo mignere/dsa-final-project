@@ -33,8 +33,6 @@ def run(explorer: Explorer, stream_in=sys.stdin, stream_out=sys.stdout) -> int:
             output = execute(explorer, line)
         except ExplorerError as error:
             print(f"error: {error}", file=stream_out)
-        except ValueError as error:
-            print(f"error: {error}", file=stream_out)
         else:
             if output:
                 print(output, file=stream_out)

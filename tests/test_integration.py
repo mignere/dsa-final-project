@@ -135,8 +135,10 @@ class IntegrationTests(unittest.TestCase):
         self.run_command("ln layer1 layer2")
         self.assertIn("layer2 -> /layer1 (7 B)", self.run_command("tree --follow-links"))
         self.assertIn("target: /layer1", self.run_command("stat layer2"))
-        links = [node for node in self.explorer.ls() if node.is_link]
-        self.assertTrue(all(self.explorer.link_resolves(node) for node in links))
+        self.assertIn("link_status: ok", self.run_command("stat layer2"))
+        self.run_command("rm data")
+        self.assertIn("link_status: broken", self.run_command("stat layer2"))
+        self.assertIn("layer2 -> /layer1 [broken]", self.run_command("tree"))
 
     def test_symlink_cycle_does_not_loop_forever(self):
         self.run_command("mkdir a")

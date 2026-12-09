@@ -69,19 +69,8 @@ class DiGraph:
 
     # ----------------------------------------------------------------- info
     @property
-    def node_count(self) -> int:
-        return len(self._adj)
-
-    @property
     def edge_count(self) -> int:
         return sum(len(outgoing) for outgoing in self._adj)
-
-    def edges(self) -> list[tuple[int, int]]:
-        result: list[tuple[int, int]] = []
-        for source, outgoing in enumerate(self._adj):
-            for target in outgoing:
-                result.append((source, target))
-        return result
 
     # ---------------------------------------------------------------- cycle
     def find_cycle(self) -> list[int] | None:

@@ -48,9 +48,10 @@ def execute(explorer: Explorer, line: str) -> str:
         return explorer.cd(args[0])
     if command == "ls":
         _expect_args(command, args, 0)
-        if not explorer.ls():
+        entries = explorer.ls()
+        if not entries:
             return "(empty)"
-        return "\n".join(_format_entry(explorer, node) for node in explorer.ls())
+        return "\n".join(_format_entry(explorer, node) for node in entries)
     if command == "stat":
         _expect_args(command, args, 1)
         return explorer.stat(args[0])

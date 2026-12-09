@@ -12,8 +12,8 @@ Complexity, with n entries in the tree and h the tree height:
     height          O(n)
     space           O(n)
 
-``last_visited`` counts the nodes examined by the last ``search_counted``
-call; the experiments use it to compare sorted and random insertion orders.
+``search_counted`` returns the nodes it examined, so the experiments can
+compare sorted and random insertion orders without extra state.
 """
 
 from __future__ import annotations
@@ -37,7 +37,6 @@ class BST:
     def __init__(self) -> None:
         self.root: _BSTNode | None = None
         self._size = 0
-        self.last_visited = 0
 
     def __len__(self) -> int:
         return self._size
@@ -83,10 +82,8 @@ class BST:
         while current is not None:
             visited += 1
             if key == current.key:
-                self.last_visited = visited
                 return current.value, visited
             current = current.left if key < current.key else current.right
-        self.last_visited = visited
         return None, visited
 
     # ---------------------------------------------------------------- delete

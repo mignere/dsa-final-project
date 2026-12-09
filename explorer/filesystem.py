@@ -45,12 +45,10 @@ class Explorer:
         self._nodes: list[Node] = []
         self._node_paths: list[str] = []
         self._folders: list[BST | None] = []
-        self._live_count = 0
         self._cwd = ROOT_PATH
         root = self._new_node("", FOLDER)
         self._paths.insert(ROOT_PATH, root)
         self._node_paths[root.node_id] = ROOT_PATH
-        self._live_count = 1
 
     # ------------------------------------------------------------- accessors
     @property
@@ -58,16 +56,8 @@ class Explorer:
         return self._cwd
 
     @property
-    def btree_order(self) -> int:
-        return self._sizes.order
-
-    @property
     def size_index(self) -> BTree:
         return self._sizes
-
-    @property
-    def graph(self) -> DiGraph:
-        return self._graph
 
     # ----------------------------------------------------------------- paths
     def normalize(self, path: str) -> str:
@@ -185,7 +175,7 @@ class Explorer:
         lines.append(f"node_id: {node.node_id}")
         if node.kind == LINK:
             lines.append(f"target: {node.target_path}")
-            status = "ok" if self._paths.lookup(node.target_path) else "broken"
+            status = "ok" if self.link_resolves(node) else "broken"
             lines.append(f"link_status: {status}")
         return "\n".join(lines)
 
@@ -242,7 +232,6 @@ class Explorer:
         self._node_paths[node.node_id] = path
         self._folders[parent.node_id].insert(node.name, node)
         self._graph.add_edge(parent.node_id, node.node_id)
-        self._live_count += 1
 
     def _commit_remove(
         self, parent: Node, node: Node, path: str, name: str
@@ -255,7 +244,6 @@ class Explorer:
             self._sizes.delete((node.size, node.node_id))
         self._folders[node.node_id] = None
         self._graph.remove_node(node.node_id)
-        self._live_count -= 1
 
     # ------------------------------------------------------------- rendering
     @staticmethod
@@ -365,12 +353,11 @@ class Explorer:
                         problems.append(f"symlink {path!r} keeps a dead edge")
                 elif not self._graph.has_edge(node.node_id, target.node_id):
                     problems.append(f"symlink {path!r} has no edge to its target")
-        if counted != self._live_count:
-            problems.append("hash table size does not match live node count")
-
         live_nodes = [
             node for node in self._nodes if self._node_paths[node.node_id]
         ]
+        if counted != len(live_nodes):
+            problems.append("hash table size does not match live node count")
         for node in live_nodes:
             if node.kind != FOLDER:
                 continue

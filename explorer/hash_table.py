@@ -87,9 +87,6 @@ class HashTable:
         self.last_probes = probes
         return None
 
-    def contains(self, key: str) -> bool:
-        return self.lookup(key) is not None
-
     def delete(self, key: str) -> bool:
         """Remove ``key``. Returns True when it was present."""
         bucket = self._buckets[self._index(key)]
@@ -114,11 +111,6 @@ class HashTable:
     @property
     def load_factor(self) -> float:
         return self._size / self._capacity
-
-    def keys(self) -> Iterator[str]:
-        for bucket in self._buckets:
-            for key, _ in bucket:
-                yield key
 
     def items(self) -> Iterator[tuple[str, Any]]:
         for bucket in self._buckets:

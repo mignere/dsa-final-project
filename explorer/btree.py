@@ -47,18 +47,12 @@ class BTree:
         self.min_keys = (order + 1) // 2 - 1
         self.root = _BTreeNode(leaf=True)
         self._active = 0
-        self._stored = 0
         self.deleted_count = 0
         self.last_visited = 0
 
     def __len__(self) -> int:
         """Number of active (not lazily deleted) keys."""
         return self._active
-
-    @property
-    def stored_keys(self) -> int:
-        """Keys still inside nodes, including lazily deleted ones."""
-        return self._stored
 
     # ---------------------------------------------------------------- insert
     def insert(self, key: Key) -> None:
@@ -73,7 +67,6 @@ class BTree:
             new_root.children.append(right)
             self.root = new_root
         self._active += 1
-        self._stored += 1
 
     def _insert(
         self, node: _BTreeNode, key: Key

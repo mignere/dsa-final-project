@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import random
 import sys
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -70,17 +69,14 @@ def run_btree_experiment() -> None:
         f"Experiment 2: B-tree range search {RANGE_LOW}..{RANGE_HIGH} "
         f"on {FILE_COUNT} sizes (seed 42)"
     )
-    print(f"{'order':>6}{'height':>8}{'keys stored':>13}{'results':>9}{'nodes visited':>15}{'time (ms)':>12}")
+    print(f"{'order':>6}{'height':>8}{'results':>9}{'nodes visited':>15}")
     for order in (3, 16, 128):
         tree = BTree(order=order)
         for key in keys:
             tree.insert(key)
-        started = time.perf_counter()
         result = tree.range_search(RANGE_LOW, RANGE_HIGH)
-        elapsed_ms = (time.perf_counter() - started) * 1000
         print(
-            f"{order:>6}{tree.height():>8}{tree.stored_keys:>13}"
-            f"{len(result):>9}{tree.last_visited:>15}{elapsed_ms:>12.3f}"
+            f"{order:>6}{tree.height():>8}{len(result):>9}{tree.last_visited:>15}"
         )
     print()
     expected = sum(1 for size, _ in keys if RANGE_LOW <= size <= RANGE_HIGH)

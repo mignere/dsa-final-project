@@ -61,10 +61,10 @@ sorted            1000        500.50          1000         500500
 random              21         12.15            21          12151
 
 Experiment 2: B-tree range search 2000..5000 on 1000 sizes (seed 42)
- order  height  keys stored  results  nodes visited   time (ms)
-     3       8         1000      308            239       0.105
-    16       3         1000      308             33       0.042
-   128       2         1000      308              5       0.070
+ order  height  results  nodes visited
+     3       8      308            239
+    16       3      308             33
+   128       2      308              5
 
 Independent check: 308 of 1000 keys fall in the range.
 ```
@@ -96,12 +96,11 @@ yang dikunjungi turun saat order naik: 239 (order 3), 33 (order 16), dan 5
 mengunjungi node di sepanjang batas range, jadi biayanya mengikuti
 O(log_m n + k).
 
-Order besar tidak selalu lebih cepat dalam waktu nyata. Satu node order 128
-memindai sampai 127 key secara linear, sehingga 5 node besar bisa lebih
-mahal daripada 33 node kecil. Output waktu menunjukkan 0,042 ms (order 16)
-lebih kecil dari 0,070 ms (order 128), tetapi selisih sekecil itu adalah
-noise pengukuran satu kali jalan, bukan bukti performa. Metrik yang
-deterministik dan dapat dipercaya adalah jumlah node yang dikunjungi.
+Order besar menurunkan tinggi pohon, tetapi menambah kerja per node: satu
+node order 128 memindai sampai 127 key secara linear. Karena itu jumlah node
+yang dikunjungi dipakai sebagai ukuran biaya traversal di sini. Script tidak
+mengukur waktu, karena waktu berubah-ubah antar jalan dan bukan ukuran yang
+deterministik.
 
 ### 4.3 Hash table dan graph
 

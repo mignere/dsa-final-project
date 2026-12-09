@@ -46,18 +46,6 @@ class Node:
         self.size = size
         self.target_path = target_path
 
-    @property
-    def is_folder(self) -> bool:
-        return self.kind == FOLDER
-
-    @property
-    def is_file(self) -> bool:
-        return self.kind == FILE
-
-    @property
-    def is_link(self) -> bool:
-        return self.kind == LINK
-
     def __repr__(self) -> str:
         return (
             f"Node(id={self.node_id}, name={self.name!r}, "
