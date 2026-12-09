@@ -1,4 +1,4 @@
-# CLI Virtual File Explorer
+# dsa-final-project
 
 Ega's and Faadhel's DSA Final Project Repository.
 
