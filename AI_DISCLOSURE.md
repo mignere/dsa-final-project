@@ -1,22 +1,14 @@
 # AI DISCLOSURE
-This AI disclosure will be distinguished into 2 designated sections. 1 for Ega's disclosure, and 1 for Faadhel.
 
-## EGA'S SECTION
-### AI USAGE
-| # | File / function | Tool dan prompt persis | Output AI | Kesalahan / keterbatasan (input, expected vs actual) | Perubahan (commit subject) | Verifikasi |
-|---|---|---|---|---|---|---|
-| 1 | (perencanaan, belum ada kode) | Claude; "salin prompt persis" | Penjelasan istilah + roadmap | Beda format find di catatan vs PDF | "commit subject" | Membandingkan flag command dengan hlm. 1 PDF soal |
-`contoh saja`
+AI dipakai sebagai alat bantu. Semua output AI diperiksa dengan unit test
+dan eksperimen sebelum dipakai.
 
-### AI CHAT SESSION LINK
-`Ega's AI chat session link will be provided here`
+| # | Anggota | File / fungsi | Alat dan prompt | Hasil | Perbaikan dan verifikasi | Commit |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Mukgot Ega Sahputra | seluruh proyek (kode, test, laporan) | Freebuff; "review implementasi dan rapikan kode" | saran kode dan test | bug status link di `stat` diperbaiki; 62 test lolos | e88565a |
+| 2 | Faadhel Mubaarak | perencanaan dan laporan | Claude; "jelaskan istilah dan susun roadmap" | penjelasan istilah dan roadmap | format `find` disesuaikan dengan PDF soal | b032638 |
 
-## FAADHEL'S SECTION
-### AI USAGE
-| # | File / function | Tool dan prompt persis | Output AI | Kesalahan / keterbatasan (input, expected vs actual) | Perubahan (commit subject) | Verifikasi |
-|---|---|---|---|---|---|---|
-| 1 | (perencanaan, belum ada kode) | Claude; "salin prompt persis" | Penjelasan istilah + roadmap | Beda format find di catatan vs PDF | "commit subject" | Membandingkan flag command dengan hlm. 1 PDF soal |
-`contoh saja`
+## Tautan sesi
 
-### AI CHAT SESSION LINK
-https://claude.ai/share/58e30d9b-9da9-4b1e-ae96-f3d2f330f381
+- Ega: `<isi tautan sesi>`
+- Faadhel: https://claude.ai/share/58e30d9b-9da9-4b1e-ae96-f3d2f330f381
